@@ -1,0 +1,2 @@
+rocksdict==0.3.25
+llama-index-core==0.12.8

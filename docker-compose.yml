@@ -1,0 +1,16 @@
+services:
+  node-a:
+    build: .
+    command: python -m dvdb.server --node-id node-a --host 0.0.0.0 --port 50051 --data-dir data/node-a
+    ports:
+      - "50051:50051"
+    volumes:
+      - ./data/node-a:/app/data/node-a
+
+  node-b:
+    build: .
+    command: python -m dvdb.server --node-id node-b --host 0.0.0.0 --port 50052 --data-dir data/node-b
+    ports:
+      - "50052:50052"
+    volumes:
+      - ./data/node-b:/app/data/node-b

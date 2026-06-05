@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package dvdb;
+
+service VectorStore {
+  rpc Upsert(UpsertRequest) returns (UpsertResponse);
+  rpc Search(SearchRequest) returns (SearchResponse);
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc Health(HealthRequest) returns (HealthResponse);
+  rpc Snapshot(SnapshotRequest) returns (SnapshotResponse);
+}
+
+message VectorRecord {
+  string id = 1;
+  repeated float vector = 2;
+  string text = 3;
+  map<string, string> metadata = 4;
+  repeated string links = 5;
+}
+
+message SearchHit {
+  string id = 1;
+  string text = 2;
+  double score = 3;
+  map<string, string> metadata = 4;
+  repeated string path = 5;
+}
+
+message UpsertRequest {
+  repeated VectorRecord records = 1;
+}
+
+message UpsertResponse {
+  int32 inserted = 1;
+}
+
+message SearchRequest {
+  repeated float query_vector = 1;
+  string query_text = 2;
+  int32 top_k = 3;
+  bool graph_rag = 4;
+}
+
+message SearchResponse {
+  repeated SearchHit hits = 1;
+  double latency_ms = 2;
+  string served_by = 3;
+}
+
+message GetRequest {
+  string id = 1;
+}
+
+message GetResponse {
+  bool found = 1;
+  VectorRecord record = 2;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string node_id = 1;
+  int32 records = 2;
+  string storage_engine = 3;
+}
+
+message SnapshotRequest {
+  string destination = 1;
+}
+
+message SnapshotResponse {
+  string uri = 1;
+  int64 bytes_written = 2;
+}
